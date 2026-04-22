@@ -4,7 +4,9 @@ import WordBox from '../components/WordBox'
 function HomePage() {
   return (
     <div>
-        <WordBox />
+        <div className="wordbox-container">
+            <WordBox />
+        </div>
     </div>
   )
 }
