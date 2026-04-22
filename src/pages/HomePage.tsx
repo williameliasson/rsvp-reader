@@ -1,8 +1,11 @@
 import React from 'react'
+import WordBox from '../components/WordBox'
 
 function HomePage() {
   return (
-    <div>HomePage</div>
+    <div>
+        <WordBox />
+    </div>
   )
 }
 

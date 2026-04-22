@@ -1,8 +1,16 @@
 import React from 'react'
 
-function LetterBox() {
+type LetterBoxProps = {
+    letter: string,
+}
+
+function LetterBox({letter}: LetterBoxProps) {
   return (
-    <div>LetterBox</div>
+    <div className="letterbox">
+        <p className="letter">
+            {letter}
+        </p>
+    </div>
   )
 }
 

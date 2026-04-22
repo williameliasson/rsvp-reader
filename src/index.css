@@ -1,0 +1,10 @@
+.wordbox {
+  display: flex;
+  flex-direction: row;
+  height:20vh;
+  width: 100vw;
+}
+
+.letterbox {
+  margin-left: 1px;
+}
