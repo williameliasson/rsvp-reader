@@ -11,11 +11,14 @@ function WordBox({word}: WordBoxProps) {
 
     useEffect(() => {
         let newDisplayWord = centerWord(word);
-        console.log(newDisplayWord)
+        // console.log(newDisplayWord)
         setDisplayedWord(newDisplayWord)
     }, [word])
 
     const centerWord = (word: string) => {
+        if (word == null){
+            word = "";
+        }
         let emptyCharsBeforeWord = Math.ceil((maxChars-word.length)/2)
         let paddedWord = ' '.repeat(emptyCharsBeforeWord) + word;
         return paddedWord;

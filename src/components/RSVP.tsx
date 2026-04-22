@@ -1,18 +1,56 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import WordBox from './WordBox'
 
 function RSVP() {
-
+    const [wordsPerMinute, setWordsPerMinute] = useState(250); // should probably be moved into higher state, or some config-context
+    const [inputText, setInputText] = useState("");
+    const [words, setWords] = useState([])
     const [word, setWord] = useState("");
-    const handleWordChange = (event) => {
-        setWord(event.target.value)
+    const [selectedIndex, setSelectedIndex] = useState(0);
+    
+    const wpmToMsPerWord = (wordsPerMinute: number) => {
+        return (60/wordsPerMinute)*1000;
     }
+
+    const handleInputTextChange = (event) => {
+        setInputText(event.target.value)
+    }
+
+    const incrementSelectedIndex = () => {
+        setSelectedIndex(prevIndex => {
+        
+            let wordsAmt = words.length;
+        
+            let nextIndex = (prevIndex + 1)
+            if (nextIndex >= wordsAmt){
+                nextIndex = 0;
+            }
+            return nextIndex;
+        });
+    };
+
+    useEffect(() => {
+        setWords(inputText.split(/\s+/)) // split on any number of consecutive whitespace
+    }, [inputText])
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            incrementSelectedIndex()
+        }, wpmToMsPerWord(wordsPerMinute))
+        return () => clearInterval(interval);
+    }, [words])
+    
+    useEffect(() => {
+        let selectedWord = words.at(selectedIndex);
+        setWord(selectedWord);
+    }, [words, selectedIndex])
+
   return (
     <div>
         <div className="wordbox-container">
             <WordBox word={word}/>
         </div>
-        <input type="text" value={word} onChange={handleWordChange}/>
+        <textarea value={inputText} onChange={handleInputTextChange}/>
     </div>
   )
 }
