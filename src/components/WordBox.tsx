@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import LetterBox from './LetterBox'
 
-function WordBox() {
+type WordBoxProps = {
+    word: string
+}
+
+function WordBox({word}: WordBoxProps) {
     const maxChars = 30; // move this to central place
-    const [word, setWord] = useState("")
     const [displayedWord, setDisplayedWord] = useState("");
 
     useEffect(() => {
@@ -12,18 +15,10 @@ function WordBox() {
         setDisplayedWord(newDisplayWord)
     }, [word])
 
-    useEffect(() => {
-        setWord("Hey")
-    }, [])
-
     const centerWord = (word: string) => {
         let emptyCharsBeforeWord = Math.ceil((maxChars-word.length)/2)
         let paddedWord = ' '.repeat(emptyCharsBeforeWord) + word;
         return paddedWord;
-    }
-
-    const handleWordChange = (event) => {
-        setWord(event.target.value)
     }
 
     const letterBoxesPerWordBox = maxChars;
@@ -39,7 +34,6 @@ function WordBox() {
         <div className="wordbox">
             {letterBoxes}
         </div>
-        <input type="text" value={word} onChange={handleWordChange}/>
     </div>
   )
 }

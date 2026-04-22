@@ -1,12 +1,11 @@
 import React from 'react'
 import WordBox from '../components/WordBox'
+import RSVP from '../components/RSVP'
 
 function HomePage() {
   return (
     <div>
-        <div className="wordbox-container">
-            <WordBox />
-        </div>
+        <RSVP />
     </div>
   )
 }
