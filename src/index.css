@@ -2,7 +2,8 @@ html, body {
   font-family: 'Courier New', Courier, monospace;
   color: white;
   background-color: rgb(0, 0, 13);
-  width:100vw
+  width:100vw;
+  margin: 0px;
 }
 
 .rsvp-container{
@@ -47,7 +48,7 @@ html, body {
   /* background-color: blue; */
   height: 40px;
   margin-left: 4px;
-  font-size: 40px;
+  font-size: calc(100vw/15);
   width: calc(100vw/30)
 }
 
