@@ -51,7 +51,7 @@ function RSVP() {
     }, [words, selectedIndex])
 
   return (
-    <div>
+    <div className="rsvp-container">
         <div className="wordbox-container">
             <WordBox word={word}/>
         </div>
