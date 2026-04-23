@@ -1,5 +1,3 @@
-import React from 'react'
-import WordBox from '../components/WordBox'
 import RSVP from '../components/RSVP'
 
 function HomePage() {
