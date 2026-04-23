@@ -1,7 +1,12 @@
+import { Link } from "react-router"
 
 function Navbar() {
   return (
-    <div>Navbar</div>
+    <nav>
+        <Link className="nav-link" to="/about">About</Link>
+        <Link className="nav-link" to="/">Home</Link>
+        <Link className="nav-link" to="/settings">Settings</Link>
+    </nav>
   )
 }
 
