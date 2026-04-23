@@ -4,6 +4,8 @@ html, body {
   background-color: rgb(0, 0, 13);
   width:100vw;
   margin: 0px;
+  /* overflow: hidden; */
+  overscroll-behavior: none;
 }
 
 h1,h2,h3,h4 {
@@ -59,6 +61,7 @@ nav {
 
 .rsvp-container textarea{
   margin-top:10px;
+  padding:10px;
   width: min(50vw,400px);
   height: min(20vw,200px);
   background-color: rgb(0, 0, 0);
@@ -71,33 +74,28 @@ nav {
   -webkit-box-shadow:0px 0px 36px 9px rgba(45,255,196,0.58);
   -moz-box-shadow: 0px 0px 36px 9px rgba(45,255,196,0.58);
   box-shadow: 0px 0px 36px 9px rgba(45,255,196,0.58);
-  /* border: 1px solid yellowgreen; */
 }
 
 .wordbox-container{
-  /* background-color: bisque; */
+  justify-items: center;
   width: 100vw;
 }
 
 .wordbox {
   margin: auto;
-  /* background-color: aquamarine; */
   display: flex;
   flex-direction: row;
   height:20vh;
-  /* width: ; */
+  width: 90vw;
   align-items: center;
 }
 
 .letterbox {
-  /* margin: 10px; */
-  /* background-color: blue; */
-  height: 40px;
-  margin-left: 4px;
-  font-size: calc(100vw/15);
-  width: calc(100vw/30)
-}
-
-.letterbox p{
+  padding: 0px;
   margin: 0px;
+  height: 30px;
+  font-size: calc(100vw/20);
+  width: calc(100vw/20);
+  display: flex;
+  user-select: none;
 }
