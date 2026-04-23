@@ -4,7 +4,7 @@ import WordBox from './WordBox'
 function RSVP() {
     const [wordsPerMinute] = useState(250); // should probably be moved into higher state, or some config-context
     const [inputText, setInputText] = useState("");
-    const [words, setWords] = useState([])
+    const [words, setWords] = useState<string[]>([])
     const [word, setWord] = useState("");
     const [selectedIndex, setSelectedIndex] = useState(0);
     
@@ -30,7 +30,12 @@ function RSVP() {
     };
 
     useEffect(() => {
-        setWords(inputText.split(/\s+/)) // split on any number of consecutive whitespace
+        let newWords: string[] = []
+        if (inputText == null || inputText == ""){
+            newWords = inputText.split(/\s+/)
+        }
+            
+        setWords(newWords) // split on any number of consecutive whitespace
     }, [inputText])
 
     useEffect(() => {
