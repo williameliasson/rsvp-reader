@@ -28,7 +28,7 @@ function WordBox({word}: WordBoxProps) {
     let letterBoxes = [];
     {
         for (let i = 0; i < letterBoxesPerWordBox; i++){
-            letterBoxes.push(<LetterBox key={i} letter={displayedWord.at(i)} />);
+            letterBoxes.push(<LetterBox key={i} letter={displayedWord.at(i) ?? ""} />);
         }
     }
     

@@ -46,7 +46,7 @@ function RSVP() {
     }, [words])
     
     useEffect(() => {
-        let selectedWord = words.at(selectedIndex);
+        let selectedWord = words.at(selectedIndex) ?? "";
         setWord(selectedWord);
     }, [words, selectedIndex])
 
