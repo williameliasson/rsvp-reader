@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react'
 import WordBox from './WordBox'
 
 function RSVP() {
-    const [wordsPerMinute, setWordsPerMinute] = useState(250); // should probably be moved into higher state, or some config-context
+    const [wordsPerMinute] = useState(250); // should probably be moved into higher state, or some config-context
     const [inputText, setInputText] = useState("");
-    const [words, setWords] = useState([])
+    const [words, setWords] = useState<string[]>([])
     const [word, setWord] = useState("");
     const [selectedIndex, setSelectedIndex] = useState(0);
     
@@ -12,7 +12,7 @@ function RSVP() {
         return (60/wordsPerMinute)*1000;
     }
 
-    const handleInputTextChange = (event) => {
+    const handleInputTextChange: React.ChangeEventHandler<HTMLTextAreaElement> = (event) => {
         setInputText(event.target.value)
     }
 
@@ -30,7 +30,12 @@ function RSVP() {
     };
 
     useEffect(() => {
-        setWords(inputText.split(/\s+/)) // split on any number of consecutive whitespace
+        let newWords: string[] = []
+        if (inputText != null && inputText != ""){
+            newWords = inputText.split(/\s+/)
+        }
+            
+        setWords(newWords) // split on any number of consecutive whitespace
     }, [inputText])
 
     useEffect(() => {
@@ -41,7 +46,7 @@ function RSVP() {
     }, [words])
     
     useEffect(() => {
-        let selectedWord = words.at(selectedIndex);
+        let selectedWord = words.at(selectedIndex) ?? "";
         setWord(selectedWord);
     }, [words, selectedIndex])
 
