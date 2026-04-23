@@ -31,7 +31,7 @@ function RSVP() {
 
     useEffect(() => {
         let newWords: string[] = []
-        if (inputText == null || inputText == ""){
+        if (inputText != null && inputText != ""){
             newWords = inputText.split(/\s+/)
         }
             
