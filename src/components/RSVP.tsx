@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import WordBox from './WordBox'
 
 function RSVP() {
-    const [wordsPerMinute, setWordsPerMinute] = useState(250); // should probably be moved into higher state, or some config-context
+    const [wordsPerMinute] = useState(250); // should probably be moved into higher state, or some config-context
     const [inputText, setInputText] = useState("");
     const [words, setWords] = useState([])
     const [word, setWord] = useState("");
@@ -12,7 +12,7 @@ function RSVP() {
         return (60/wordsPerMinute)*1000;
     }
 
-    const handleInputTextChange = (event) => {
+    const handleInputTextChange: React.ChangeEventHandler<HTMLTextAreaElement> = (event) => {
         setInputText(event.target.value)
     }
 
