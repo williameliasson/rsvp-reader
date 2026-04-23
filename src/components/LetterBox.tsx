@@ -6,9 +6,7 @@ type LetterBoxProps = {
 function LetterBox({letter}: LetterBoxProps) {
   return (
     <div className="letterbox">
-        <p className="letter">
-            {letter}
-        </p>
+      {letter}
     </div>
   )
 }
