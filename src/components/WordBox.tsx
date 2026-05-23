@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react'
 import LetterBox from './LetterBox'
+import { MAX_CHARS } from '../constants';
 
 type WordBoxProps = {
     word: string
 }
 
 function WordBox({word}: WordBoxProps) {
-    const maxChars = 30; // move this to central place
+    // word = word.slice(0, MAX_CHARS);
     const [displayedWord, setDisplayedWord] = useState("");
 
     useEffect(() => {
         let newDisplayWord = centerWord(word);
-        // console.log(newDisplayWord)
         setDisplayedWord(newDisplayWord)
     }, [word])
 
@@ -19,15 +19,14 @@ function WordBox({word}: WordBoxProps) {
         if (word == null){
             word = "";
         }
-        let emptyCharsBeforeWord = Math.ceil((maxChars-word.length)/2)
+        let emptyCharsBeforeWord = Math.ceil((MAX_CHARS-word.length)/2)
         let paddedWord = ' '.repeat(emptyCharsBeforeWord) + word;
         return paddedWord;
     }
 
-    const letterBoxesPerWordBox = maxChars;
     let letterBoxes = [];
     {
-        for (let i = 0; i < letterBoxesPerWordBox; i++){
+        for (let i = 0; i < MAX_CHARS; i++){
             letterBoxes.push(<LetterBox key={i} letter={displayedWord.at(i) ?? ""} />);
         }
     }
