@@ -106,3 +106,8 @@ nav {
   display: flex;
   user-select: none;
 }
+
+.range-input{
+  width: 200px;
+  accent-color: rgb(15, 85, 65);
+}
