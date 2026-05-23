@@ -1,9 +1,17 @@
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import WordBox from './WordBox'
+import { ConfigContext } from '../ConfigContext';
+import { InputContext } from '../InputContext';
 
 function RSVP() {
-    const [wordsPerMinute] = useState(250); // should probably be moved into higher state, or some config-context
-    const [inputText, setInputText] = useState("");
+    const confContext = useContext(ConfigContext);
+    if (!confContext) return;
+
+    const inpContext = useContext(InputContext);
+    if (!inpContext) return;
+
+    const { config } = confContext;
+    const { input, setInput } = inpContext;
     const [words, setWords] = useState<string[]>([])
     const [word, setWord] = useState("");
     const [selectedIndex, setSelectedIndex] = useState(0);
@@ -12,8 +20,8 @@ function RSVP() {
         return (60/wordsPerMinute)*1000;
     }
 
-    const handleInputTextChange: React.ChangeEventHandler<HTMLTextAreaElement> = (event) => {
-        setInputText(event.target.value)
+    const handleInputChange: React.ChangeEventHandler<HTMLTextAreaElement> = (event) => {
+        setInput(event.target.value)
     }
 
     const incrementSelectedIndex = () => {
@@ -31,17 +39,17 @@ function RSVP() {
 
     useEffect(() => {
         let newWords: string[] = []
-        if (inputText != null && inputText != ""){
-            newWords = inputText.split(/\s+/)
+        if (input != null && input != ""){
+            newWords = input.split(/\s+/)
         }
             
         setWords(newWords) // split on any number of consecutive whitespace
-    }, [inputText])
+    }, [input])
 
     useEffect(() => {
         const interval = setInterval(() => {
             incrementSelectedIndex()
-        }, wpmToMsPerWord(wordsPerMinute))
+        }, wpmToMsPerWord(config.wpm))
         return () => clearInterval(interval);
     }, [words])
     
@@ -55,7 +63,7 @@ function RSVP() {
         <div className="wordbox-container">
             <WordBox word={word}/>
         </div>
-        <textarea value={inputText} onChange={handleInputTextChange}/>
+        <textarea value={input} onChange={handleInputChange}/>
     </div>
   )
 }
