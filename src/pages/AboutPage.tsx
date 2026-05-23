@@ -17,9 +17,6 @@ function AboutPage() {
             <li>Typescript</li>
             <li>react-router</li>
         </ul>
-        <p>
-            Link to the repo: <a href="https://github.com/williameliasson/rsvp-reader">rsvp-reader</a>. (For now still private repo though)
-        </p>
     </div>
   )
 }

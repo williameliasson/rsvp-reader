@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from 'react'
 import WordBox from './WordBox'
 import { ConfigContext } from '../ConfigContext';
 import { InputContext } from '../InputContext';
+import { DEFAULT_INPUT } from '../constants';
 
 function RSVP() {
     const confContext = useContext(ConfigContext);
@@ -58,12 +59,23 @@ function RSVP() {
         setWord(selectedWord);
     }, [words, selectedIndex])
 
+    const clearInput = () => {
+        setInput("");
+    }
+
+    const setDefaultInput = () => {
+        setInput(DEFAULT_INPUT);
+    }
   return (
     <div className="rsvp-container">
         <div className="wordbox-container">
             <WordBox word={word}/>
         </div>
         <textarea value={input} onChange={handleInputChange}/>
+        <div className="buttons">
+            <button onClick={clearInput}>Clear input</button>
+            <button onClick={setDefaultInput}>Show default</button>
+        </div>
     </div>
   )
 }
