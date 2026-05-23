@@ -17,7 +17,7 @@ function ConfigContextProvider({ children }: {children: ReactNode}){
         wpm: DEFAULT_WPM
     })
     return (
-        <ConfigContext.Provider value={{config, setConfig}}>
+        <ConfigContext.Provider value={{ config, setConfig }}>
             {children}
         </ConfigContext.Provider>
     )
