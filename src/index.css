@@ -57,7 +57,7 @@ nav {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap:50px;
+  gap: 50px;
 }
 
 .buttons{
@@ -67,8 +67,8 @@ nav {
 }
 
 .rsvp-container textarea{
-  margin-top:10px;
-  padding:10px;
+  margin-top: 10px;
+  padding: 10px;
   width: min(50vw,400px);
   height: min(20vw,200px);
   background-color: rgb(0, 0, 0);
