@@ -4,11 +4,12 @@ import AboutPage from "./pages/AboutPage"
 import SettingsPage from "./pages/SettingsPage"
 import NotFoundPage from "./pages/NotFoundPage"
 import Navbar from "./components/Navbar"
+import ConfigContextProvider from "./ConfigContext"
 
 function App() {
 
   return (
-    <>
+    <ConfigContextProvider >
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -18,7 +19,7 @@ function App() {
         </Routes>
         <Navbar />
       </BrowserRouter>
-    </>
+    </ConfigContextProvider>
   )
 }
 
