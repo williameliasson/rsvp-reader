@@ -1,1 +1,2 @@
 export const DEFAULT_WPM = 200;
+export const DEFAULT_INPUT = "RSVP works by displaying each word in sequence. Try replacing this text with any text you like to read it with any speed you choose in the Settings page.";
